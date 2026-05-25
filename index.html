@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico Comercial · EMEPE</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#09141F;
+  --navy2:#16334D;
+  --gold:#CC7B2C;
+  --gold-light:#FBDF70;
+  --white:#FFFFFF;
+  --bg:#F7F6F3;
+  --text:#09141F;
+  --text-muted:#5a6a7a;
+  --border:#d4cfc7;
+  --card:#FFFFFF;
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.topbar{background:var(--navy);padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
+.topbar-logo{color:var(--gold-light);font-size:15px;font-weight:600;letter-spacing:.02em}
+.topbar-sub{color:#6a8fa8;font-size:12px}
+.container{max-width:640px;margin:0 auto;padding:1.5rem 1rem 4rem}
+.hero{background:var(--navy2);color:var(--white);border-radius:12px;padding:1.75rem 1.5rem;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(204,123,44,.15)}
+.hero-badge{display:inline-block;background:rgba(251,223,112,.15);color:var(--gold-light);font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;margin-bottom:.75rem;letter-spacing:.05em;border:1px solid rgba(251,223,112,.3)}
+.hero h1{font-size:20px;font-weight:600;margin-bottom:.4rem;line-height:1.3}
+.hero p{font-size:13px;color:#a8c4d8;line-height:1.6}
+.instruction{background:#EFF6FF;border-left:3px solid var(--navy2);border-radius:0 8px 8px 0;padding:.9rem 1.1rem;margin-bottom:1.5rem;font-size:13px;color:#1e3a52;line-height:1.6}
+.instruction strong{font-weight:600}
+.field-group{margin-bottom:1.25rem}
+.field-group label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:.4rem}
+.field-group select{width:100%;padding:.6rem .85rem;border:1px solid var(--border);border-radius:8px;font-size:14px;background:var(--white);color:var(--text);appearance:none}
+.field-group select:focus{outline:none;border-color:var(--navy2)}
+.section-block{margin-bottom:1.75rem}
+.section-head{display:flex;align-items:center;gap:10px;padding:.6rem 0;margin-bottom:.75rem;border-bottom:2px solid var(--gold)}
+.section-num{width:26px;height:26px;background:var(--navy);color:var(--gold-light);border-radius:50%;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.section-title{font-size:14px;font-weight:600;color:var(--navy)}
+.question-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;margin-bottom:.85rem;transition:border-color .2s}
+.question-text{font-size:13.5px;color:var(--text);line-height:1.6;margin-bottom:.85rem}
+.q-num{font-weight:700;color:var(--navy2)}
+.scale-row{display:flex;align-items:center;gap:8px}
+.scale-end{font-size:11px;color:var(--text-muted);white-space:nowrap;min-width:75px}
+.scale-end:last-child{text-align:right}
+.scale-btns{display:flex;gap:5px;flex:1;justify-content:center}
+.scale-btn{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--border);background:var(--white);font-size:13px;font-weight:600;color:var(--text-muted);cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center}
+.scale-btn:hover{border-color:var(--navy2);color:var(--navy2);background:#EFF6FF}
+.scale-btn.sel{background:var(--navy);border-color:var(--navy);color:var(--gold-light)}
+.open-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;margin-bottom:1.25rem}
+.open-card .question-text{margin-bottom:.6rem}
+textarea{width:100%;border:1px solid var(--border);border-radius:8px;padding:.65rem .85rem;font-size:13.5px;font-family:inherit;color:var(--text);background:var(--bg);resize:vertical;min-height:90px;line-height:1.6}
+textarea:focus{outline:none;border-color:var(--navy2)}
+.progress-wrap{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.85rem 1.1rem;margin-bottom:1.5rem;position:sticky;top:0;z-index:10}
+.progress-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+.progress-info span{font-size:12px;color:var(--text-muted)}
+.progress-info strong{font-size:13px;color:var(--navy)}
+.progress-bar{background:#e8e4dc;border-radius:4px;height:5px}
+.progress-fill{height:5px;border-radius:4px;background:var(--gold);transition:width .4s}
+.submit-btn{width:100%;padding:.9rem;background:var(--navy);color:var(--gold-light);border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s;letter-spacing:.02em;margin-top:.5rem}
+.submit-btn:hover{background:var(--navy2)}
+.submit-btn:disabled{background:#c5c0b8;color:#888;cursor:not-allowed}
+.footer{margin-top:2rem;text-align:center;font-size:11px;color:#aaa;line-height:1.8}
+.footer span{color:var(--gold);font-weight:600}
+.success{text-align:center;padding:3rem 1.5rem}
+.success-icon{font-size:48px;margin-bottom:1rem;color:var(--gold)}
+.success h2{font-size:22px;font-weight:600;color:var(--navy);margin-bottom:.5rem}
+.success p{font-size:14px;color:var(--text-muted);line-height:1.7}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-logo">Thalía Salgado</div>
+  <div class="topbar-sub">Diagnóstico Estratégico · EMEPE 2026</div>
+</div>
+
+<div class="container" id="app">
+
+  <div class="hero">
+    <div class="hero-badge">EMEPE · Junio 2026</div>
+    <h1>Diagnóstico de Soft Skills &amp; Estrategia Comercial</h1>
+    <p>Este cuestionario nos permite identificar las áreas de mayor oportunidad en tu equipo y diseñar una solución a tu medida. Tus respuestas son confidenciales.</p>
+  </div>
+
+  <div class="instruction">
+    <strong>Instrucciones:</strong> Este cuestionario no evalúa desempeño personal — es un mapa de brechas organizacionales. Responde con sinceridad.<br><br>
+    Escala: <strong>1</strong> = Totalmente en desacuerdo &nbsp;·&nbsp; <strong>5</strong> = Totalmente de acuerdo<br>
+    Tiempo estimado: <strong>15–20 minutos</strong>
+  </div>
+
+  <div class="field-group">
+    <label for="participante">¿Quién responde este cuestionario?</label>
+    <select id="participante" onchange="updateProgress()">
+      <option value="">Selecciona tu nombre...</option>
+      <option>Juan Pablo Pérez</option>
+      <option>Guillermo Pérez Salinas</option>
+      <option>Ruth — Gerente Comercial Nacional</option>
+      <option>Rubí Elizondo</option>
+      <option>Darián — Recursos Humanos</option>
+    </select>
+  </div>
+
+  <div class="progress-wrap" id="progressWrap" style="display:none">
+    <div class="progress-info">
+      <span>Preguntas respondidas</span>
+      <strong id="progressText">0 / 29</strong>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  </div>
+
+  <div id="survey"></div>
+
+  <div class="footer">
+    Diagnóstico elaborado por <span>Thalía Salgado</span><br>
+    hello@thaliasalgado.com &nbsp;·&nbsp; thaliasalgado.com
+  </div>
+
+</div>
+
+<script>
+const ENDPOINT = "https://formspree.io/f/xbdbzdwo";
+
+const SECCIONES = [
+  {titulo:"Comunicación interna", preguntas:[
+    {id:1,texto:"En mi área, sabemos claramente cuáles son los objetivos y metas de la empresa para este año."},
+    {id:2,texto:"La comunicación entre las diferentes áreas comerciales (Nacional, Monterrey) es fluida y sin ruido."},
+    {id:3,texto:"Cuando hay una decisión importante, todos nos enteramos al mismo tiempo y de la misma manera."}
+  ]},
+  {titulo:"Liderazgo comercial", preguntas:[
+    {id:4,texto:"Mi líder comunica claramente QUÉ espera de mi área y POR QUÉ es importante para la empresa."},
+    {id:5,texto:"Los directivos comerciales hablan el mismo mensaje cuando se dirigen a los equipos."},
+    {id:6,texto:"Tengo confianza en que mis líderes toman decisiones considerando el bienestar del equipo, no solo números."}
+  ]},
+  {titulo:"Orientación a resultados", preguntas:[
+    {id:7,texto:"Mi equipo entiende POR QUÉ hacemos lo que hacemos (propósito), no solo CÓMO hacerlo."},
+    {id:8,texto:"Nuestros objetivos comerciales están conectados con valores personales del equipo."},
+    {id:9,texto:"Los resultados que buscamos son sostenibles (sin quemar al equipo) y claros."}
+  ]},
+  {titulo:"Confianza en ventas", preguntas:[
+    {id:10,texto:"Mi equipo cierra sin depender de descuentos o presión."},
+    {id:11,texto:"Los vendedores conocen el VALOR real de lo que venden (no solo características)."},
+    {id:12,texto:"Tenemos método claro para cerrar objeciones sin entrar en guerra de precios."}
+  ]},
+  {titulo:"Gestión emocional", preguntas:[
+    {id:13,texto:"El equipo maneja bien la presión y los rechazos sin entrar en espiral negativa."},
+    {id:14,texto:"Como líder, sé cómo motivar sin ser manipulador o tóxico."},
+    {id:15,texto:"Existe conexión real entre compañeros — no solo compañeros de trabajo, sino confianza."}
+  ]},
+  {titulo:"Escucha activa", preguntas:[
+    {id:16,texto:"En mis conversaciones de venta, escucho más que hablo."},
+    {id:17,texto:"Detectamos las necesidades reales del cliente, no las que asumimos."},
+    {id:18,texto:"Como líder, escucho activamente a mi equipo cuando me traen problemas."}
+  ]},
+  {titulo:"Red estratégica", preguntas:[
+    {id:19,texto:"Mi equipo cultiva relaciones a largo plazo con clientes (no solo transacciones)."},
+    {id:20,texto:"Usamos la red de contactos internos para crear oportunidades de cross-selling."}
+  ]},
+  {titulo:"Postventa", preguntas:[
+    {id:21,texto:"Tenemos proceso claro de seguimiento post-cierre con clientes."},
+    {id:22,texto:"El equipo ve la postventa como oportunidad, no como carga administrativa."},
+    {id:23,texto:"Los clientes vuelven a comprar o recomiendan por calidad de relación post-venta."}
+  ]},
+  {titulo:"Capacitación & mentalidad", preguntas:[
+    {id:24,texto:"Mi equipo ve las capacitaciones como inversión en su desarrollo, no como pérdida de tiempo."},
+    {id:25,texto:"Hay cultura de aprendizaje continuo (no 'ya lo sé todo')."},
+    {id:26,texto:"La asistencia a capacitaciones fue alta el año pasado (sin resistencia)."}
+  ]},
+  {titulo:"Identidad comercial", preguntas:[
+    {id:27,texto:"Mi equipo se siente identificado con la misión y valores de la empresa."},
+    {id:28,texto:"Sabemos qué nos diferencia de la competencia y lo comunicamos con convicción."},
+    {id:29,texto:"Vender en EMEPE es disfrutable, no sufrido para mi equipo."}
+  ]}
+];
+
+const respuestas = {};
+
+function buildSurvey(){
+  const div = document.getElementById("survey");
+  let html = "";
+  SECCIONES.forEach((sec,si)=>{
+    html += `<div class="section-block">
+    <div class="section-head">
+      <div class="section-num">${si+1}</div>
+      <div class="section-title">${sec.titulo}</div>
+    </div>`;
+    sec.preguntas.forEach(q=>{
+      html += `<div class="question-card" id="qcard-${q.id}">
+        <div class="question-text"><span class="q-num">${q.id}.</span> ${q.texto}</div>
+        <div class="scale-row">
+          <span class="scale-end">En desacuerdo</span>
+          <div class="scale-btns">
+            ${[1,2,3,4,5].map(n=>`<button type="button" class="scale-btn" onclick="elegir(${q.id},${n},this)">${n}</button>`).join("")}
+          </div>
+          <span class="scale-end">De acuerdo</span>
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+
+  html += `<div class="open-card">
+    <div class="question-text"><span class="q-num">30.</span> ¿Cuál es el TOP 3 de problemas que ves en tu equipo comercial hoy? <em style="color:var(--text-muted);font-size:12px">(Respuesta libre)</em></div>
+    <textarea id="openAnswer" placeholder="Escribe aquí tus 3 principales observaciones..."></textarea>
+  </div>
+  <button class="submit-btn" id="submitBtn" onclick="enviar()" disabled>Enviar respuestas</button>`;
+
+  div.innerHTML = html;
+  document.getElementById("progressWrap").style.display = "block";
+}
+
+function elegir(qid, val, btn){
+  respuestas[qid] = val;
+  document.querySelectorAll(`#qcard-${qid} .scale-btn`).forEach(b=>b.classList.remove("sel"));
+  btn.classList.add("sel");
+  document.getElementById(`qcard-${qid}`).style.borderColor = "#16334D";
+  updateProgress();
+}
+
+function updateProgress(){
+  const total = 29;
+  const done = Object.keys(respuestas).length;
+  document.getElementById("progressText").textContent = `${done} / ${total}`;
+  document.getElementById("progressFill").style.width = Math.round((done/total)*100)+"%";
+  const participante = document.getElementById("participante").value;
+  document.getElementById("submitBtn").disabled = !(done === total && participante);
+}
+
+async function enviar(){
+  const participante = document.getElementById("participante").value;
+  const openAnswer = document.getElementById("openAnswer").value;
+
+  const payload = {
+    participante,
+    pregunta_abierta: openAnswer || "Sin respuesta"
+  };
+
+  SECCIONES.forEach(sec=>{
+    sec.preguntas.forEach(q=>{
+      const key = `P${q.id}_${sec.titulo.replace(/[&\s]+/g,"_")}`;
+      payload[key] = respuestas[q.id] || "";
+    });
+  });
+
+  SECCIONES.forEach(sec=>{
+    const vals = sec.preguntas.map(q=>respuestas[q.id]).filter(Boolean);
+    const avg = vals.reduce((a,b)=>a+b,0)/vals.length;
+    payload[`PROMEDIO_${sec.titulo.replace(/[&\s]+/g,"_")}`] = avg.toFixed(2);
+  });
+
+  const btn = document.getElementById("submitBtn");
+  btn.textContent = "Enviando...";
+  btn.disabled = true;
+
+  try{
+    const res = await fetch(ENDPOINT,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify(payload)
+    });
+    if(res.ok){
+      document.getElementById("app").innerHTML = `
+        <div class="success">
+          <div class="success-icon">✦</div>
+          <h2>¡Gracias, ${participante.split("—")[0].trim()}!</h2>
+          <p>Tus respuestas han sido registradas correctamente.<br>El equipo de <strong>Thalía Salgado</strong> las analizará y compartirá los resultados contigo a la brevedad.</p>
+          <p style="margin-top:1.5rem;font-size:12px;color:#bbb">hello@thaliasalgado.com · thaliasalgado.com</p>
+        </div>`;
+    } else {
+      alert("Hubo un error al enviar. Por favor intenta de nuevo.");
+      btn.textContent = "Enviar respuestas";
+      btn.disabled = false;
+    }
+  } catch(e){
+    alert("Error de conexión. Verifica tu internet e intenta de nuevo.");
+    btn.textContent = "Enviar respuestas";
+    btn.disabled = false;
+  }
+}
+
+buildSurvey();
+</script>
+</body>
+</html>
